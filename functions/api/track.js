@@ -3,7 +3,7 @@
  * 数据写入 R2 的 analytics/day:YYYY-MM-DD 分桶，与站点其他用途键隔离。
  * 隐私口径：路径（不含 query）、来源域名、国家码、事件类型、时间戳。
  */
-import { json, getStore } from '../_stats-lib.js';
+import { json, getStore, readText } from '../_stats-lib.js';
 
 const PREFIX = 'analytics/day:';            // 按 UTC 日期分桶，便于聚合与过期
 const MAX_DAY_BYTES = 300000;               // 单日上限 ~300KB，防异常灌爆
@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
   const key = dayKey();
   let day = [];
   try {
-    const raw = await store.get(key);
+    const raw = await readText(store, key);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) day = parsed;

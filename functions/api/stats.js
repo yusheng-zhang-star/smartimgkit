@@ -3,7 +3,7 @@
  * 只返回聚合数，不返回单条事件、IP 或身份信息。
  * token 是固定读数口令（非用户密钥），防止公开页面被随意翻看。
  */
-import { json, getStore } from '../_stats-lib.js';
+import { json, getStore, readText } from '../_stats-lib.js';
 import { STATS_TOKEN, dayKey } from './track.js';
 
 function addDays(date, n) {
@@ -28,7 +28,7 @@ export async function onRequestGet({ request, env }) {
     const key = dayKey(addDays(today, -i));
     let events = [];
     try {
-      const raw = await store.get(key);
+      const raw = await readText(store, key);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) events = parsed;

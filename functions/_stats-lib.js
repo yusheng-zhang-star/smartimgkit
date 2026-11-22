@@ -17,3 +17,13 @@ export function json(data, status = 200) {
 export function getStore(env) {
   return env && env.ANALYTICS ? env.ANALYTICS : null;
 }
+
+// R2 的 get() 返回 R2ObjectBody，必须 .text() 才是内容；KV 返回字符串。
+// 统一处理两种存储，避免读到对象后 JSON.parse 失败被 catch 吞掉。
+export async function readText(store, key) {
+  const v = await store.get(key);
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'string') return v;
+  if (typeof v.text === 'function') return await v.text();
+  return String(v);
+}
