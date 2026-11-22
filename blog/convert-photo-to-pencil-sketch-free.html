@@ -55,6 +55,30 @@
 p.answer-lead{font-size:1.06rem;line-height:1.75;color:#1f2937;background:#f8fafc;border-left:4px solid #6366f1;border-radius:0 10px 10px 0;padding:18px 22px;margin:0 0 28px;}
 p.answer-lead strong{color:#111827;}
 </style>
+<script data-sik-analytics="v1">
+(function(){
+  try{
+    if(navigator.doNotTrack==='1')return;
+    var ev='view';
+    var p=location.pathname.replace(/[?#].*$/, '')||'/';
+    var r=document.referrer;
+    var send=function(){
+      var b=new Blob([JSON.stringify({p:p,r:r,e:ev})],{type:'application/json'});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/track',b);}
+      else{fetch('/api/track',{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send();
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^https?:\/\//i.test(href)&&href.indexOf('smartimgkit.com')<0){
+        ev='outbound';send();ev='view';
+      }
+    },true);
+  }catch(e){}
+})();
+</script>
 </head>
 <body style="background:#fff7ed;line-height:1.7;">
 <header class="top" style="background:#b45309;"><div class="top-inner"><a href="/" class="logo" style="color:white;">SmartImgKit</a><nav><a href="/tools/" style="color:white;">Tools</a><a href="/blog/" style="color:white;">Blog</a></nav></div></header>

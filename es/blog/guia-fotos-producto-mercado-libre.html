@@ -75,6 +75,30 @@ th {background: #eff6ff;}
 .cta {display: inline-block; background: #4f46e5; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; margin: 1rem 0;}
 .faq {background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;}
 </style>
+<script data-sik-analytics="v1">
+(function(){
+  try{
+    if(navigator.doNotTrack==='1')return;
+    var ev='view';
+    var p=location.pathname.replace(/[?#].*$/, '')||'/';
+    var r=document.referrer;
+    var send=function(){
+      var b=new Blob([JSON.stringify({p:p,r:r,e:ev})],{type:'application/json'});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/track',b);}
+      else{fetch('/api/track',{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send();
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^https?:\/\//i.test(href)&&href.indexOf('smartimgkit.com')<0){
+        ev='outbound';send();ev='view';
+      }
+    },true);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <h1>Guía 2026: Cómo hacer fotos de producto para Mercado Libre que conviertan</h1>

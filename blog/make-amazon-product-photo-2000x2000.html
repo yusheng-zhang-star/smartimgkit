@@ -51,6 +51,30 @@
   ]
 }
 </script>
+<script data-sik-analytics="v1">
+(function(){
+  try{
+    if(navigator.doNotTrack==='1')return;
+    var ev='view';
+    var p=location.pathname.replace(/[?#].*$/, '')||'/';
+    var r=document.referrer;
+    var send=function(){
+      var b=new Blob([JSON.stringify({p:p,r:r,e:ev})],{type:'application/json'});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/track',b);}
+      else{fetch('/api/track',{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send();
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^https?:\/\//i.test(href)&&href.indexOf('smartimgkit.com')<0){
+        ev='outbound';send();ev='view';
+      }
+    },true);
+  }catch(e){}
+})();
+</script>
 </head>
 <body style="background:#f3f4f6;line-height:1.7;">
 <header class="top" style="background:#374151;"><div class="top-inner" style="max-width:1200px;margin:0 auto;padding:1rem;display:flex;align-items:center;"><a href="/" class="logo" style="color:white;font-weight:bold;">SmartImgKit</a><nav style="margin-left:auto;"><a href="/tools/" style="color:white;margin-left:1.5rem;text-decoration:none;">Tools</a><a href="/blog/" style="color:white;margin-left:1.5rem;text-decoration:none;">Blog</a></nav></div></header>

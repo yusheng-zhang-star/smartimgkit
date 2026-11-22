@@ -44,6 +44,30 @@ body{background:#fef2f2;color:#1f2937;}
 .cta-box a{display:inline-block;background:#fff;color:#7f1d1d;padding:.8rem 2rem;border-radius:8px;text-decoration:none;font-weight:700;margin-top:.5rem;}
 @media(max-width:640px){.two-col{grid-template-columns:1fr;}}
 </style>
+<script data-sik-analytics="v1">
+(function(){
+  try{
+    if(navigator.doNotTrack==='1')return;
+    var ev='view';
+    var p=location.pathname.replace(/[?#].*$/, '')||'/';
+    var r=document.referrer;
+    var send=function(){
+      var b=new Blob([JSON.stringify({p:p,r:r,e:ev})],{type:'application/json'});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/track',b);}
+      else{fetch('/api/track',{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send();
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^https?:\/\//i.test(href)&&href.indexOf('smartimgkit.com')<0){
+        ev='outbound';send();ev='view';
+      }
+    },true);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <header class="site-header"><div class="container header-inner">

@@ -240,6 +240,30 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://smartimgkit.com/"}, {"@type": "ListItem", "position": 2, "name": "工具", "item": "https://smartimgkit.com/zh/tools/"}, {"@type": "ListItem", "position": 3, "name": "🖼️ 视频转帧", "item": "https://smartimgkit.com/zh/tools/video-to-frames"}]}
 </script>
+<script data-sik-analytics="v1">
+(function(){
+  try{
+    if(navigator.doNotTrack==='1')return;
+    var ev='view';
+    var p=location.pathname.replace(/[?#].*$/, '')||'/';
+    var r=document.referrer;
+    var send=function(){
+      var b=new Blob([JSON.stringify({p:p,r:r,e:ev})],{type:'application/json'});
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/track',b);}
+      else{fetch('/api/track',{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send();
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^https?:\/\//i.test(href)&&href.indexOf('smartimgkit.com')<0){
+        ev='outbound';send();ev='view';
+      }
+    },true);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
