@@ -7,11 +7,14 @@
 /*.css
   Cache-Control: public, max-age=31536000, immutable
 
+# JS: short browser cache (CDN still caches). Immutable here prevented the
+# service worker from ever updating — see the explicit SW rule below.
 /*.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 # Service worker must revalidate on every navigation, otherwise stale workers
 # pin returning visitors to old cached pages (2026-11-28 8-language incident).
+# Note: Cloudflare merges matching rules, so /*.js must NOT include immutable.
 /service-worker.js
   Cache-Control: no-cache, must-revalidate
 
