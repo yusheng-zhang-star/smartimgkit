@@ -15,15 +15,18 @@
 
   var LANGS = {
     'en': { flag: 'gb', name: 'EN', native: 'English' },
-    'es': { flag: 'es', name: 'ES', native: 'Espa\u00f1ol' },
-    'zh': { flag: 'cn', name: 'ZH', native: '\u4E2D\u6587' }
+    'es': { flag: 'es', name: 'ES', native: 'Espa\u00f1ol' }
+    // zh removed 2026-11-28: Chinese was a hard-translated, low-value version
+    // (AdSense rejected). Pages kept as noindex archive but no longer selectable.
   };
 
   var FLAG_CDN = 'https://flagcdn.com/w40/';
 
-  // Ordered list of language codes for dropdown rendering
-  var LANG_ORDER = ['en', 'es', 'zh'];
+  // Ordered list of language codes for dropdown rendering (no zh)
+  var LANG_ORDER = ['en', 'es'];
 
+  // Keep zh for URL parsing so anyone landing on an archived /zh page can
+  // still switch back to EN/ES. Dropdown itself is driven by LANG_ORDER only.
   var PREFIXES = ['es', 'zh'];
 
   // ── Detect current language ──────────────────────────────────────
