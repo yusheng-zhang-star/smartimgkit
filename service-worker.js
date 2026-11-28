@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smartimgkit-v2';
+const CACHE_NAME = 'smartimgkit-v3';
 const urlsToCache = [
   '/',
   '/css/style.css',
@@ -32,10 +32,27 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch event - stale-while-revalidate for same-origin GET
+// Fetch event - HTML navigation uses network-first (avoid stale cached pages);
+// other same-origin assets keep stale-while-revalidate.
 self.addEventListener('fetch', (event) => {
   // Skip non-GET requests and cross-origin requests
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+
+  // Navigation requests: network-first so language/layout fixes show up immediately.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request) || caches.match('/'))
+    );
     return;
   }
 
