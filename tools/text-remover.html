@@ -696,19 +696,31 @@ self.onmessage=function(e){var m=e.data;if(m.type==='init')init(m);if(m.type==='
   <span style="padding:6px 12px;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:16px;font-size:14px;">🗑️ Litter / unwanted objects</span>
 </div>
 </div>
-<button onclick="shareTool()" id="shareBtn" title="Share this free tool" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,.4);z-index:999;">💛 Share Free Tool</button>
+
+
+
+
+<!-- Share this tool -->
+<button id="shareBtn" onclick="shareOurTool()" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.4);z-index:999;">💛 Share Free Tool</button>
 <script>
-function shareTool() {
-  var text = 'I just removed an object from a photo with this free browser tool — no upload, no watermark, no signup: ' + window.location.href;
-  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'width=550,height=420');
+function shareOurTool() {
+  var lang = document.documentElement.lang || 'en';
+  var toolName = document.title.split('—')[0].trim();
+  var url = window.location.href;
+  var text, label;
+  if (lang.indexOf('es') === 0) {
+    label = '💛 Compartir Herramienta';
+    text = 'Acabo de usar esta herramienta gratis en mi navegador, sin subir archivos, sin marca de agua ni registro: ' + url;
+  } else {
+    label = '💛 Share Free Tool';
+    text = 'I just used this free tool in my browser — no upload, no watermark, no signup: ' + url;
+  }
+  var btn = document.getElementById('shareBtn');
+  if (btn) { btn.innerText = label; }
+  if (navigator.share) { navigator.share({ title: toolName, text: text, url: url }); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); }
 }
 </script>
-<button onclick="shareTool()" id="shareBtn" title="Share this free tool" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,.4);z-index:999;">💛 Share Free Tool</button>
-<script>
-function shareTool() {
-  var text = 'I just removed text from a photo with this free browser tool — no upload, no watermark, no signup: ' + window.location.href;
-  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'width=550,height=420');
-}
-</script>
+
 </body>
 </html>

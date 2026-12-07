@@ -354,7 +354,7 @@
       </div>
       <div class="fn-block">
         <div class="fn-icon">🎯</div>
-        <div><h3>Une varios informes en un único archivo</h3><p>Cuando tienes que entregar varios reportes o facturas juntos, unirlos en un PDF evita que el receptor pierda archivos por el camino. Es otra de las razones más frecuentes para usar Unir PDF.</p></div>
+        <div><h3>Une varios informes en un único archivo</h3></div>
       </div>
       <div class="fn-block">
         <div class="fn-icon">🔒</div>
@@ -678,77 +678,38 @@
 
 
 <!-- Viral Share Button -->
-<button onclick="shareOurTool()" style="position:fixed;bottom:20px;right:20px;background:#0ea5e9;color:white;border:none;border-radius:50%;width:60px;height:60px;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:999;" title="Share this free tool">💛</button>
+
+
+
+
+
+
+
+
+
+
+<!-- Share this tool -->
+<button id="shareBtn" onclick="shareOurTool()" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.4);z-index:999;">💛 Share Free Tool</button>
 <script>
 function shareOurTool() {
-  const pageName = document.title.split("—")[0].trim();
-  const url = window.location.href;
-  const text = `I just used this free 100% browser-based ${pageName} — no upload, no watermark, no signup! Try it: ${url}`;
-  if (navigator.share) { navigator.share({text: text}); }
-  else { navigator.clipboard.writeText(text); alert("✅ Share text copied! Post it online to help others!"); }
-}
-</script>
-<button onclick="shareOurTool(event)" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.4);z-index:999;">💛 Comparte esta herramienta gratis</button>
-<script>
-function shareOurTool(e) {
-  e.stopPropagation();
-  const toolName = document.title.split("—")[0].trim();
-  const url = window.location.href;
-  const text = `I just used this FREE ${toolName} in my browser — no upload, no watermark, no signup! Saved me $29.99 on Photoshop. Try it: ${url}`;
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-  window.open(twitterUrl, '_blank', 'width=550,height=420');
-}
-</script>
-<button onclick="shareOurTool()" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.4);z-index:999;">💛 Comparte esta herramienta gratis</button>
-<script>
-function shareOurTool() {
-  const toolName = document.title.split("—")[0].trim();
-  const url = window.location.href;
-  const text = `I just used this FREE ${toolName} right in my browser — no upload, no watermark, no signup! Saved me money on Photoshop. Try it: ${url}`;
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-  window.open(twitterUrl, '_blank', 'width=550,height=420');
-}
-</script>
-<button onclick="shareOurTool()" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:16px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.4);z-index:999;" id="shareBtn">💛 Comparte esta herramienta gratis</button>
-<script>
-function shareOurTool() {
-  const lang = document.documentElement.lang || 'en';
-  const toolName = document.title.split("—")[0].trim();
-  const url = window.location.href;
-  let text, btnText;
-  if (lang.startsWith('zh')) {
-    btnText = '💛 分享免费工具';
-    text = `我刚在浏览器里用这个免费${toolName}，不用上传、无水印、不用注册！帮我省了Photoshop的钱，推荐你试试：${url}`;
-  } else if (lang.startsWith('es')) {
-    btnText = '💛 Compartir Herramienta Gratis';
-    text = `Acabo de usar este ${toolName} GRATIS directamente en mi navegador — sin subir archivos, sin marca de agua, sin registro! Me ahorró dinero de Photoshop. Pruébalo: ${url}`;
+  var lang = document.documentElement.lang || 'en';
+  var toolName = document.title.split('—')[0].trim();
+  var url = window.location.href;
+  var text, label;
+  if (lang.indexOf('es') === 0) {
+    label = '💛 Compartir Herramienta';
+    text = 'Acabo de usar esta herramienta gratis en mi navegador, sin subir archivos, sin marca de agua ni registro: ' + url;
   } else {
-    btnText = '💛 Comparte esta herramienta gratis';
-    text = `I just used this FREE ${toolName} right in my browser — no upload, no watermark, no signup! Saved me money on Photoshop. Try it: ${url}`;
+    label = '💛 Share Free Tool';
+    text = 'I just used this free tool in my browser — no upload, no watermark, no signup: ' + url;
   }
-  document.getElementById('shareBtn').innerText = btnText;
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-  window.open(twitterUrl, '_blank', 'width=550,height=420');
+  var btn = document.getElementById('shareBtn');
+  if (btn) { btn.innerText = label; }
+  if (navigator.share) { navigator.share({ title: toolName, text: text, url: url }); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); }
 }
 </script>
-<button onclick="shareOurTool()" style="position:fixed;bottom:32px;right:20px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;border:none;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(245,158,11,0.4);z-index:999;" id="shareBtn" title="Share this free tool">💛</button>
-<script>
-function shareOurTool() {
-  const lang = document.documentElement.lang || 'en';
-  const toolName = document.title.split("—")[0].trim();
-  const url = window.location.href;
-  let text;
-  if (lang.startsWith('zh')) {
-    text = `我刚在浏览器里用这个免费${toolName}，不用上传、无水印、不用注册！帮我省了Photoshop的钱，推荐你试试：${url}`;
-  } else if (lang.startsWith('es')) {
-    text = `Acabo de usar este ${toolName} GRATIS directamente en mi navegador — sin subir archivos, sin marca de agua, sin registro! Me ahorró dinero de Photoshop. Pruébalo: ${url}`;
-  } else {
-    text = `I just used this FREE ${toolName} right in my browser — no upload, no watermark, no signup! Saved me money on Photoshop. Try it: ${url}`;
-  }
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-  window.open(twitterUrl, '_blank', 'width=550,height=420');
-}
-</script>
+
 </body>
 </html>
 
